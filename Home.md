@@ -33,13 +33,13 @@
 
          
 
-      3. 学生信息管理。包括（**添加单个学生**（可以先不要），**通过某个学生的提交申请**，**删除学生**（可以先不要），**查看上这门课的全部学生列表**）
+      3. **学生信息管理**。包括（**添加单个学生**（可以先不要），**通过某个学生的提交申请**，**删除学生**（可以先不要），**查看上这门课的全部学生列表**）
 
          ![](https://raw.githubusercontent.com/wiki/hashhashu/smartSign/images/课程管理.PNG)
 
          ![](https://raw.githubusercontent.com/wiki/hashhashu/smartSign/images/添加学生.PNG)
 
-      4. 课程管理  包括 **课程的添加**，**学生名单的导入导出**   这部分在web上实现
+      4. **课程管理**  包括 **课程的添加**，**学生名单的导入导出**   这部分在web上实现
 
             ![](https://raw.githubusercontent.com/wiki/hashhashu/smartSign/images/添加课程.PNG)
 
