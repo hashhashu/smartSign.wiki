@@ -8,11 +8,11 @@
       create table Student(
       	Sno varchar(48) not null,
       	Sname varchar(48) not null,
-      	Sex char(2) null,
-      	Snumber char(11) not null,
+      	Sex tinyint(1) null,
+      	Snumber varchar(48) not null,
       	Sschool varchar(48) null,
       	Spassword varchar(48) not null,
-          SfacerigsterCount tinyint(3) null,
+          SfacerigsterCount int(3) null,
           Sfacerigstertime  TIMESTAMP null,
       	primary key(Snumber)) default charset utf8mb4;
       ```
@@ -23,7 +23,7 @@
 
       ```mysql
       create table SC(
-          Snumber char(20) not null,
+          Snumber varchar(48) not null,
           Cno varchar(48) not null,
           foreign key(Snumber) references Student(Snumber),
           foreign key(Cno) references Course(Cno),
@@ -32,18 +32,18 @@
 
       
 
-   3. 课程表（课程号，课程名，授课教师，上课时间，第几节课开始，第几节课结束,本次签到时间，上了几次课）主键是课程号
+   3. 课程表（课程号，课程名，授课教师，上课时间(周几 1表示周一)，第几节课开始，第几节课结束,本次签到时间，上了几次课）主键是课程号
 
       ```mysql
       create table Course(
           Cno varchar(48) not null,
           Cname varchar(48) not null,
           Cteacher varchar(48) not null,
-          Ctime tinyint(1) unsigned zerofill null,
-          Cstart tinyint(1) unsigned zerofill null,
-          Cend tinyint(1) unsigned zerofill null,
+          Ctime int(3) unsigned zerofill null,
+          Cstart int(3) unsigned zerofill null,
+          Cend int(3) unsigned zerofill null,
           CSigntime 	TIMESTAMP null,
-          Ccount tinyint(1) unsigned zerofill default 0,
+          Ccount int(3) unsigned zerofill default 0,
           primary key(Cno)) default charset utf8mb4;
       ```
 
@@ -54,12 +54,12 @@
       ```mysql
       create table CourseSign(
           Cno varchar(48) not null,
-          Cnth tinyint(1) not null,
+          Cnth int(3) not null,
           Csigntime TIMESTAMP null,
-          CsigntimeLast tinyint(3) null,
+          CsigntimeLast int(3) null,
           CsignPosi varchar(48) null,
-          CSigned tinyint(1) null,
-          CnotSigned tinyint(1) null,
+          CSigned int(3) null,
+          CnotSigned int(3) null,
           foreign key(Cno) references Course(Cno),
           primary key(Cno,Cnth)) default charset utf8mb4;
       ```
@@ -70,7 +70,7 @@
       create table StudentSign(
       	Cno varchar(48) not null,
           Snumber varchar(48) not null,
-          Cnth tinyint(1) not null,
+          Cnth int(3) not null,
           Csignetime TIMESTAMP null,
           foreign key(Cno) references Course(Cno),
           foreign key(Snumber) references Student(Snumber),
@@ -84,7 +84,7 @@
       	Cno varchar(48) not null,
           Snumber varchar(48) not null,
           tname varchar(48) null,
-          sstate tinyint(1) null,
+          sstate int(3) null,
           primary key(Cno,Snumber)) default charset utf8mb4;
       ```
 
