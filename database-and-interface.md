@@ -220,7 +220,7 @@
    发送
    {
        "type":"ssign",
-　　　　"snumber":"",
+       "snumber":"",
        "time":"",
        "course":""
    }
