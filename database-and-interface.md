@@ -5,16 +5,16 @@
    1. 学生表(学号，姓名，性别，手机号，学校，密码,人脸注册次数,人脸注册时间)主键是手机号
 
       ```mysql
-      create table Student(
-      	Sno varchar(48) not null,
-      	Sname varchar(48) not null,
-      	Sex tinyint(1) null,
-      	Snumber varchar(48) not null,
-      	Sschool varchar(48) null,
-      	Spassword varchar(48) not null,
-          SfacerigsterCount int(3) null,
-          Sfacerigstertime  TIMESTAMP null,
-      	primary key(Snumber)) default charset utf8mb4;
+      create table student(
+      	sno varchar(48) not null,
+      	sname varchar(48) not null,
+      	sex tinyint(1) null,
+      	snumber varchar(48) not null,
+      	sschool varchar(48) null,
+      	spassword varchar(48) not null,
+          sfaceregistercount int(3) null,
+          sfaceregistertime  TIMESTAMP null,
+      	primary key(snumber)) default charset utf8mb4;
       ```
 
       
@@ -22,29 +22,29 @@
    2. 学生课程表（手机号，课程号）主键(课程号和手机号)
 
       ```mysql
-      create table SC(
-          Snumber varchar(48) not null,
-          Cno varchar(48) not null,
-          foreign key(Snumber) references Student(Snumber),
-          foreign key(Cno) references Course(Cno),
-      	primary key(Snumber,Cno)) default charset utf8mb4;
+      create table sc(
+          snumber varchar(48) not null,
+          cno varchar(48) not null,
+          foreign key(snumber) references student(snumber),
+          foreign key(cno) references course(cno),
+      	primary key(snumber,cno)) default charset utf8mb4;
       ```
 
       
 
-   3. 课程表（课程号，课程名，授课教师，上课时间(周几 1表示周一)，第几节课开始，第几节课结束,本次签到时间，上了几次课）主键是课程号
+   3. 课程表（课程号，课程名，授课教师，上课时间(周几 1表示周一)，第几节课开始，第几节课结束,本次签到时间，本次第几次课）主键是课程号
 
       ```mysql
-      create table Course(
-          Cno varchar(48) not null,
-          Cname varchar(48) not null,
-          Cteacher varchar(48) not null,
-          Ctime int(3) unsigned zerofill null,
-          Cstart int(3) unsigned zerofill null,
-          Cend int(3) unsigned zerofill null,
-          CSigntime 	TIMESTAMP null,
-          Ccount int(3) unsigned zerofill default 0,
-          primary key(Cno)) default charset utf8mb4;
+      create table course(
+          cno varchar(48) not null,
+          cname varchar(48) not null,
+          cteacher varchar(48) not null,
+          ctime int(3) unsigned zerofill null,
+          cstart int(3) unsigned zerofill null,
+          cend int(3) unsigned zerofill null,
+          csigntime 	TIMESTAMP null,
+          cnth int(3) unsigned zerofill default 0,
+          primary key(cno)) default charset utf8mb4;
       ```
 
       
@@ -52,40 +52,40 @@
    4. 课程签到信息表（课程号，第几次课，签到时间，签到时长，签到地点，已签到学生数，未签到学生数）主键是（课程号和第几次课）
 
       ```mysql
-      create table CourseSign(
-          Cno varchar(48) not null,
-          Cnth int(3) not null,
-          Csigntime TIMESTAMP null,
-          CsigntimeLast int(3) null,
-          CsignPosi varchar(48) null,
-          CSigned int(3) null,
-          CnotSigned int(3) null,
-          foreign key(Cno) references Course(Cno),
-          primary key(Cno,Cnth)) default charset utf8mb4;
+      create table coursesign(
+          cno varchar(48) not null,
+          cnth int(3) not null,
+          csigntime TIMESTAMP null,
+          csigntimelast int(3) null,
+          csignposi varchar(48) null,
+          csigned int(3) null,
+          cnotsigned int(3) null,
+          foreign key(cno) references course(cno),
+          primary key(cno,cnth)) default charset utf8mb4;
       ```
 
    5. 学生签到信息（课程号，学生手机号，第几次课，签到时间）主键是（课程号，学生手机号，第几次课）
 
       ```mysql
-      create table StudentSign(
-      	Cno varchar(48) not null,
-          Snumber varchar(48) not null,
-          Cnth int(3) not null,
-          Csignetime TIMESTAMP null,
-          foreign key(Cno) references Course(Cno),
-          foreign key(Snumber) references Student(Snumber),
-          primary key(Cno,Snumber,Cnth)) default charset utf8mb4;
+      create table studentsign(
+      	cno varchar(48) not null,
+          snumber varchar(48) not null,
+          cnth int(3) not null,
+          csignetime TIMESTAMP null,
+          foreign key(cno) references course(cno),
+          foreign key(snumber) references student(snumber),
+          primary key(cno,snumber,cnth)) default charset utf8mb4;
       ```
 
    6. 申请上课信息(课程号，手机号,老师名字，申请状态(0是未查看，1是接受,2是拒绝))主键是（课程号和手机号）
 
       ```mysql
-      create table StudentApply(
-      	Cno varchar(48) not null,
-          Snumber varchar(48) not null,
+      create table studentapply(
+      	cno varchar(48) not null,
+          snumber varchar(48) not null,
           tname varchar(48) null,
-          sstate int(3) null,
-          primary key(Cno,Snumber)) default charset utf8mb4;
+          applystate int(3) null,
+          primary key(cno,snumber)) default charset utf8mb4;
       ```
 
       
