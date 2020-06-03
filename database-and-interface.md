@@ -12,8 +12,8 @@
       	snumber varchar(48) not null,
       	sschool varchar(48) null,
       	spassword varchar(48) not null,
-          sfaceregistercount int(3) null,
-          sfaceregistertime  TIMESTAMP null,
+          sfaceregistercount int(3) default 0,
+          sfaceregistertime  TIMESTAMP default CURRENT_TIMESTAMP,
       	primary key(snumber)) default charset utf8mb4;
       ```
 
@@ -56,10 +56,10 @@
           cno varchar(48) not null,
           cnth int(3) not null,
           csigntime TIMESTAMP null,
-          csigntimelast int(3) null,
+          csigntimelast int(3) default 0,
           csignposi varchar(48) null,
-          csigned int(3) null,
-          cnotsigned int(3) null,
+          csigned int(3) default 0,
+          cnotsigned int(3) default 0,
           foreign key(cno) references course(cno),
           primary key(cno,cnth)) default charset utf8mb4;
       ```
@@ -84,7 +84,7 @@
       	cno varchar(48) not null,
           snumber varchar(48) not null,
           tname varchar(48) null,
-          applystate int(3) null,
+          applystate int(3) default 0,
           primary key(cno,snumber)) default charset utf8mb4;
       ```
 
