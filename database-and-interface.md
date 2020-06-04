@@ -6,12 +6,12 @@
 
       ```mysql
       create table student(
-      	sno varchar(48) not null,
-      	sname varchar(48) not null,
+      	sno varchar(48) null,
+      	sname varchar(48) null,
       	sex tinyint(1) null,
       	snumber varchar(48) not null,
       	sschool varchar(48) null,
-      	spassword varchar(48) not null,
+      	spassword varchar(48)  null,
           sfaceregistercount int(3) default 0,
           sfaceregistertime  TIMESTAMP default CURRENT_TIMESTAMP,
       	primary key(snumber)) default charset utf8mb4;
