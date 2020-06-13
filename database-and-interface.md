@@ -57,7 +57,7 @@
           cnth int(3) not null,
           csigntime TIMESTAMP null,
           csigntimelast int(3) default 0,
-          csignposi decimal(10,7) null,
+          csignposi varchar(48) null,
           csigned int(3) default 0,
           cnotsigned int(3) default 0,
           foreign key(cno) references course(cno),
