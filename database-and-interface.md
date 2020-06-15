@@ -424,5 +424,26 @@
    ```
 
    web端导入导出
+   web端
+
+   导入学生(逐个导入)
+
+   ```json
+   发送(类型，手机号，姓名)
+   {
+        "type":"addStudentAlone",
+        "number":"",
+        "name":""
+    }
+    成功
+    {
+        "success":"true"
+    }
+    失败
+    {
+        "success":"false",
+        "error":""
+    }
+    ```
 
    
